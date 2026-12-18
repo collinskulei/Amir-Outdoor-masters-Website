@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Container } from "@/components/site/container";
 import { Logo } from "@/components/site/logo";
+import { ChristmasLights, useSeason } from "@/components/site/seasonal-effects";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -32,6 +33,7 @@ export function Header({
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const season = useSeason();
 
   useEffect(() => {
     if (!isHome) return;
@@ -141,6 +143,7 @@ export function Header({
           </SheetContent>
         </Sheet>
       </Container>
+      {season === "christmas" && <ChristmasLights />}
     </header>
   );
 }
